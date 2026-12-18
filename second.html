@@ -5,6 +5,157 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dərslik Portalı</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .lesson-row-card {
+            background: rgba(0, 0, 0, 0.65);
+            border: 1px solid rgba(239, 68, 68, 0.28);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .lesson-header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .mode-switch-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .mode-btn {
+            background: rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .mode-btn:hover {
+            background: rgba(239, 68, 68, 0.16);
+        }
+
+        .mode-btn.active {
+            background: #ef4444;
+            color: #ffffff;
+            border-color: #ef4444;
+        }
+
+        .panel-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 18px;
+            border-radius: 8px;
+        }
+
+        .btn-primary {
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #dc2626;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            background: rgba(15, 5, 5, 0.9);
+            color: #f8fafc;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: #ef4444;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 6px;
+            transition: 0.2s;
+        }
+
+        .radio-label:hover {
+            background: rgba(239, 68, 68, 0.08);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .radio-label input {
+            margin-right: 10px;
+            accent-color: #ef4444;
+        }
+
+        .question-item {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-shapes" id="bgShapes"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <canvas id="MATRIXAhThing" class="MATRIXAhThing"></canvas>
+
+    <div class="dashboard-container">
+        <header>
+            <div class="logo-container" style="margin-bottom: 0;">
+                <img src="OCKER2.png" alt="Logo" class="logo-img">
+                <div class="logo-text">Portal</div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <h1 style="font-size: 16px; font-weight: 500; color: #ffffff;">
+                    Xoş gəldin, <span id="user-display" style="color:#fca5a5; font-weight: 700;">Tələbə</span>!
+                </h1>
+                <button class="btn-danger" onclick="logout()" style="background: #ef4444; border: none; padding: 6px 12px; border-radius: 6px; color: #fff; cursor: pointer; font-weight: bold;">Çıxış Et</button>
+            </div>
+        </header>
+
+        <h2 style="margin-bottom: 24px; color: #ffffff; font-weight: 600;">Dərslikləriniz:</h2>
+
+        <div class="courses-grid" id="courses-container">
+            <p style="color: #fca5a5;">Dərslər yüklənir...</p>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dərslik Portalı</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     
