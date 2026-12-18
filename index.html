@@ -10,26 +10,36 @@
 
     <div class="bg-shapes" id="bgShapes"></div>
     <div class="bg-grid" aria-hidden="true"></div>
+    <canvas id="MATRIXAhThing" class="MATRIXAhThing"></canvas>
+    <div class="login-wrapper">
+        <svg viewBox="0 0 210 297" preserveAspectRatio="none" class="card-bg-svg">
+            <path
+                d="M 0,0.02 C 72.8,97.1 75.9,196.1 -0.02,297 L 210,297 L 210,0 Z"
+                fill="rgba(24, 10, 10, 0.88)"
 
-    <div class="login-card">
-        <div class="logo-container">
-            <img src="OCKER2.png" alt="Logo" class="logo-img">
+            />
+        </svg>
+
+        <div class="login-card">
+            <div class="logo-container">
+                <img src="OCKER2.png" alt="Logo" class="logo-img">
+            </div>
+
+            <h2>Sistemə Giriş</h2>
+            
+            <div class="input-group">
+                <label for="username">İstifadəçi adı</label>
+                <input type="text" id="username" placeholder="Məs: Smbdy" autocomplete="off">
+            </div>
+
+            <div class="input-group">
+                <label for="password">Şifrə</label>
+                <input type="password" id="password" placeholder="Şifrəniz">
+            </div>
+
+            <button class="btn-primary" id="login-btn">Giriş Et</button>
+            <p id="error-msg" class="error-msg"></p>
         </div>
-
-        <h2>Sistemə Giriş</h2>
-        
-        <div class="input-group">
-            <label for="username">İstifadəçi adı</label>
-            <input type="text" id="username" placeholder="Məs: Smbdy" autocomplete="off">
-        </div>
-
-        <div class="input-group">
-            <label for="password">Şifrə</label>
-            <input type="password" id="password" placeholder="Şifrəniz">
-        </div>
-
-        <button class="btn-primary" id="login-btn">Giriş Et</button>
-        <p id="error-msg" class="error-msg"></p>
     </div>
 
     <script type="module" src="script.js"></script>
