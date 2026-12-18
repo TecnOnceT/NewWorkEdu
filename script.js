@@ -5,12 +5,10 @@ const SUPABASE_ANON_KEY = 'sb_publishable_xtXN91V46rBFCktVNOsZNQ_cPrqDfpD';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// Her istifadeci ve ders ucun taslak acari
 function getDraftStorageKey(userId, lessonId) {
     return `exam_draft_${userId}_${lessonId}`;
 }
 
-// Cavab yazildiqca veya secildikce localStorage-a kaydeder
 window.saveQuestionDraft = function(userId, lessonId, qId, qType, value) {
     const key = getDraftStorageKey(userId, lessonId);
     let draft = {};
@@ -24,7 +22,6 @@ window.saveQuestionDraft = function(userId, lessonId, qId, qType, value) {
     localStorage.setItem(key, JSON.stringify(draft));
 };
 
-// Sehife yenilendikde taslaqlari geri yukleyir
 function restoreQuestionDrafts(userId, lessonId) {
     const key = getDraftStorageKey(userId, lessonId);
     let draft = {};
@@ -47,12 +44,10 @@ function restoreQuestionDrafts(userId, lessonId) {
     });
 }
 
-// Cavablar ugurla gonderildikde taslagi silir
 function clearQuestionDraft(userId, lessonId) {
     localStorage.removeItem(getDraftStorageKey(userId, lessonId));
 }
 
-// Dərs daxilində "status" və "current" bölmələri arasında keçid
 window.switchLessonView = function(lessonId, viewType) {
     const statusPanel = document.getElementById(`panel-status-${lessonId}`);
     const currentPanel = document.getElementById(`panel-current-${lessonId}`);
@@ -258,7 +253,6 @@ async function loadUserCourses() {
         const existingSubmission = submissions?.find(s => s.lesson_id === lesson.id);
         const progressVal = lesson.irerleyis || 0;
 
-        // --- STATUS PANELİ ---
         let submissionInfoHTML = `<p style="font-size: 13px; color: #94a3b8;">Bu dərs üzrə hələ cavab göndərilməyib.</p>`;
         if (existingSubmission) {
             const statusColor = existingSubmission.status === 'Təsdiqləndi' ? '#86efac' : '#fde047';
@@ -282,7 +276,6 @@ async function loadUserCourses() {
             </div>
         `;
 
-        // --- CURRENT (TEST / İMTAHAN) PANELİ ---
         const allLessonQuestions = questions?.filter(q =>
             q.ders_adi && lesson.ders_adi &&
             q.ders_adi.trim().toLowerCase() === lesson.ders_adi.trim().toLowerCase()
@@ -384,7 +377,6 @@ async function loadUserCourses() {
     }
 }
 
-// Bütün cavabları toplayıb tək paket halında göndərmək
 window.submitAllAnswers = async function(lessonId, btnElement) {
     const cardEl = btnElement.closest('.lesson-row-card');
     const questionBoxes = cardEl.querySelectorAll('.question-item');
